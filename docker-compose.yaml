@@ -1,0 +1,9 @@
+services:
+  backend-db:
+    image: postgres:latest
+    container_name: backend-db
+    ports:
+      - "5433:5433"
+    env_file: ".env.dev"
+    volumes:
+      - backend-db-volume:/var/lib/postgresql
