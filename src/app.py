@@ -1,15 +1,17 @@
 from fastapi import FastAPI
+import uvicorn
 
-from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+from api.api_v1.files import router as files_router
+from api.api_v1.alerts import router as alerts_router
+
+from lifespan import lifespan
+
+app = FastAPI(lifespan=lifespan)
+
+app.include_router(files_router)
+app.include_router(alerts_router)
+
+
+if __name__ == "__main__":
+    uvicorn.run(app)

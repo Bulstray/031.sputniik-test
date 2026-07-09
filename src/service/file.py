@@ -2,6 +2,7 @@ from core.models import db_helper, StoredFile
 
 from pathlib import Path
 from tasks.file import extract_file_metadata
+from tasks.alert import send_file_alert
 from core.config import STORAGE_DIR
 
 

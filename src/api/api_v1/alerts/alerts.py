@@ -9,7 +9,7 @@ from storage.db.alerts import crud as alerts_crud
 router = APIRouter()
 
 
-@router.get("", response_model=list[AlertItemRead])
+@router.get("/", response_model=list[AlertItemRead])
 async def list_alerts_view(
     session: Annotated[
         AsyncSession,
@@ -19,7 +19,7 @@ async def list_alerts_view(
     return await alerts_crud.list_alerts(session)
 
 
-@router.post("", response_model=AlertItemRead)
+@router.post("/", response_model=AlertItemRead)
 async def create_alert_view(
     session: Annotated[
         AsyncSession,

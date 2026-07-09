@@ -19,5 +19,4 @@ def run_in_worker_loop(coroutine):
 celery_app = Celery(
     "file_tasks",
     broker=settings.worker.url,
-    backend=settings.worker.url,
 )

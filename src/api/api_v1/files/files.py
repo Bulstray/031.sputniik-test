@@ -8,10 +8,12 @@ from core.schemas import FileUpdate, FileCreate
 
 from core.schemas import FileItem
 
+from tasks.file import scan_file_for_threats
+
 router = APIRouter()
 
 
-@router.get("", response_model=list[FileItem])
+@router.get("/", response_model=list[FileItem])
 async def list_files_view(
     session: Annotated[
         AsyncSession,
@@ -39,7 +41,7 @@ async def get_file_view(
 
 
 @router.post(
-    "",
+    "/",
     response_model=FileItem,
     status_code=status.HTTP_201_CREATED,
 )
@@ -51,8 +53,10 @@ async def create_file_view(
     title: str = Form(...),
     file: UploadFile = File(...),
 ):
-    file_in = FileCreate.from_upload(title, file)
-    return await files_crud.create_file(session, file_in)
+    file_in = await FileCreate.from_upload(title, file)
+    file = await files_crud.create_file(session, file_in)
+    scan_file_for_threats.delay(file.id)
+    return file
 
 
 @router.patch("/{file_id}", response_model=FileItem)
