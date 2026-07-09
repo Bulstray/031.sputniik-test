@@ -6,5 +6,6 @@
 
 1. uv sync
 2. docker-compose up -d
-3. alembic upgrade head
-4. запуск app.py
+3. cd src
+4. alembic upgrade head
+5. запуск app.py
